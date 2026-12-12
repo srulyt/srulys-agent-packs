@@ -68,6 +68,7 @@ Thumbs.db
 # Dependencies (if any)
 # ===========================================
 node_modules/
+/dist/plugins/
 
 # ===========================================
 # Eval framework working directories

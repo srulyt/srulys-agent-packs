@@ -1,0 +1,92 @@
+name: Package Cowork plugins
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'agent-packs/**'
+      - 'plugin-builds.json'
+      - 'scripts/package-plugins.py'
+      - 'scripts/test-package-plugins.py'
+      - 'docs/plugin-distribution.md'
+      - '.github/workflows/package-plugins.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    outputs:
+      plugins: ${{ steps.select.outputs.plugins }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test packaging and change selection
+        run: python scripts/test-package-plugins.py
+      - name: Select opted-in changed plugins
+        id: select
+        env:
+          BEFORE: ${{ github.event.before }}
+          HEAD: ${{ github.sha }}
+        run: |
+          plugins=$(python scripts/package-plugins.py select --base "$BEFORE" --head "$HEAD")
+          echo "plugins=$plugins" >> "$GITHUB_OUTPUT"
+          echo "Selected plugins: $plugins" >> "$GITHUB_STEP_SUMMARY"
+
+  package:
+    needs: select
+    if: needs.select.outputs.plugins != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        plugin: ${{ fromJSON(needs.select.outputs.plugins) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build Microsoft 365 plugin ZIP
+        env:
+          PLUGIN: ${{ matrix.plugin }}
+        run: python scripts/package-plugins.py build --plugin "$PLUGIN"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.plugin }}-cowork
+          path: dist/plugins/*.zip
+          if-no-files-found: error
+
+  publish:
+    needs: [select, package]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: cowork-release-${{ github.sha }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*-cowork'
+          path: packages
+          merge-multiple: true
+      - name: Publish downloadable ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HEAD: ${{ github.sha }}
+        run: |
+          tag="cowork-$HEAD"
+          if ! gh release list --limit 1000 --json tagName --jq '.[].tagName' | grep -Fxq "$tag"; then
+            gh release create "$tag" --target "$HEAD" \
+              --title "Cowork plugins ${HEAD:0:12}" --latest=false \
+              --notes "Microsoft 365 Cowork plugin ZIPs for the opted-in plugins changed in this revision. See docs/plugin-distribution.md for installation. This release does not publish to Microsoft Marketplace or a tenant registry."
+          fi
+          gh release upload "$tag" packages/*.zip --clobber
+          echo "Download: https://github.com/$GH_REPO/releases/tag/$tag" >> "$GITHUB_STEP_SUMMARY"

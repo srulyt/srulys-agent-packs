@@ -114,6 +114,11 @@ ln -s /path/to/agent-packs/{pack-name}/.roo .roo
 
 ## Copilot Plugins
 
+For downloadable Microsoft 365 **Copilot Cowork ZIPs**, see
+[plugin distribution](docs/plugin-distribution.md). The change-triggered build
+is opt-in through [plugin-builds.json](plugin-builds.json); initially it packages
+only `spec-writer` and `brief-writer`.
+
 Installable GitHub Copilot plugins (`plugin.json` + skills/agents), registered in
 [`.github/plugin/marketplace.json`](.github/plugin/marketplace.json). Install with:
 

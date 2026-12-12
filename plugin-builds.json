@@ -1,0 +1,22 @@
+{
+  "developer": {
+    "name": "srulys-agent-packs",
+    "websiteUrl": "https://github.com/srulyt/srulys-agent-packs",
+    "privacyUrl": "https://github.com/srulyt/srulys-agent-packs/blob/main/docs/plugin-distribution.md#privacy",
+    "termsOfUseUrl": "https://github.com/srulyt/srulys-agent-packs/blob/main/docs/plugin-distribution.md#terms-of-use"
+  },
+  "plugins": [
+    {
+      "name": "spec-writer",
+      "id": "ea30a071-6970-4b44-8a6e-9c2e70d5972f",
+      "displayName": "Spec Writer",
+      "shortDescription": "Write and maintain EARS-style product and technical specifications."
+    },
+    {
+      "name": "brief-writer",
+      "id": "410a1bd8-8ef4-4ef3-a486-8d65aa97d21a",
+      "displayName": "Brief Writer",
+      "shortDescription": "Write source-grounded product briefs, one-pagers, and decision memos."
+    }
+  ]
+}
