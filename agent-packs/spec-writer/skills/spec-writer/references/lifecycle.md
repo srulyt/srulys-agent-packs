@@ -4,7 +4,7 @@ Published specs are contracts that readers, reviewers, and downstream work refer
 
 ## Status and version
 
-- **Fields:** `Document Information` carries exactly two lifecycle fields, rendered as `**Status: draft|published**` and `**Version: <semver>**`. The field name and value go inside one bold span.
+- **Fields:** `Document Information` carries exactly two lifecycle fields: `Status: draft|published` and `Version: <semver>`. Emphasize the field name and value together using the chosen format's native styling when supported. In Markdown, render them as `**Status: draft|published**` and `**Version: <semver>**`.
 - **`-draft` suffix:** present if and only if `Status: draft`.
 - **New specs:** always start at `Status: draft` / `Version: 0.0.1-draft`.
 - **Malformed fields:**
@@ -18,7 +18,7 @@ Published specs are contracts that readers, reviewers, and downstream work refer
 ## While draft
 
 - **Numbering and version:** IDs, numbering, and section order are fluid. Edits don't change `Version`.
-- **No change-tracking in the spec body:** no `## Changes since vN`, no Revision History or Changelog section, no `[Changed in vX.Y]` markers, and no `CHANGELOG.md` writes. Git is the history while drafting.
+- **No change-tracking in the spec body:** no Changes since vN, Revision History, or Changelog section, no `[Changed in vX.Y]` markers, and no companion changelog writes. Use the existing repository or document history while drafting.
 - **Before merge:** if a draft spec is about to merge to a trunk branch (`main`, `master`, `trunk`, `default`), remind the user to publish first. Branch state is only a hint and never publishes on its own.
 
 ## Publishing
@@ -33,8 +33,8 @@ When publishing:
 2. **Status and date:** set `Status: published` and update `Last Updated`.
 3. **Freeze IDs:** IDs are frozen from this point on.
 4. **Deletion stubs:** for every previously published ID removed during the re-draft (compare against the last published version), add an in-place stub heading marked `[Deprecated in vX.Y]` (or `…, superseded by <ID>`) with a one-line pointer.
-5. **Changelog:** write `CHANGELOG.md` beside the spec in Keep-a-Changelog format.
-   - **First publish:** one aggregate line under `### Added`, e.g. "12 FRs, 8 NFRs, 34 ACs, 4 risks, 3 open questions". Enumerate per item only if the user asks.
+5. **Changelog:** write a companion changelog beside the spec using Keep-a-Changelog categories and version/date entries. Default to `CHANGELOG.md`; if the user requests another changelog format, render the same content natively in that format.
+   - **First publish:** one aggregate line under Added, e.g. "12 FRs, 8 NFRs, 34 ACs, 4 risks, 3 open questions". Enumerate per item only if the user asks.
    - **Re-draft publish:** every difference from the prior published version appears in exactly one category: Added, Changed, Deprecated, Removed, Fixed, or Security.
 
 ## After publishing
@@ -57,7 +57,7 @@ When publishing:
 
 ## Editing an existing spec
 
-- **Minimal edits:** make the smallest set of edits that fully reflects the request, and leave everything else byte-for-byte unchanged.
+- **Minimal edits:** make the smallest set of edits that fully reflects the request. Leave unrelated text byte-for-byte unchanged in text-source formats; in document formats, preserve unrelated content and formatting. A requested format conversion changes representation, not approved wording or meaning.
 - **Valid reasons to change existing text:**
   - correctness (factually wrong, contradictory, or violating a rule the user asked to enforce)
   - an explicit request
@@ -65,6 +65,6 @@ When publishing:
   - lifecycle bookkeeping (header fields, alias rows, publish stubs)
 - **Not valid reasons:** stylistic polish, reflow, punctuation or capitalization normalization, reordering, or aligning an approved spec with newer template defaults. When unsure, keep the original.
 - **Upper sections** (Problem, Goals, Users, Stakeholders, Solution Summary) get extra scrutiny. Change them only for a specific user request or a correctness fix. Most updates touch only FRs, ACs, and lifecycle fields.
-- **Cross-references:** any ID-affecting edit updates every reference transactionally. That includes FR/NFR/AC/R/OQ/TS mentions, anchored links, prose references, and AC parent IDs, so no reference dangles.
+- **Cross-references:** any ID-affecting edit updates every reference transactionally. That includes FR/NFR/AC/R/OQ/TS mentions, internal links, bookmarks or cross-reference fields, prose references, and AC parent IDs, so no reference dangles.
 - **Review feedback:** when integrating review feedback (comments, meeting notes, transcripts), present proposed changes first. Modify the spec only after the user authorizes integration.
 - **Source material:** never delete source or working material until its content is verifiably consolidated into the spec.

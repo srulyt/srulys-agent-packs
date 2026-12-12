@@ -10,7 +10,7 @@ Document Information · Problem Statement · Goals & Success Metrics · Users & 
 
 ## IDs
 
-`FR-NN`, `AC-<FR>.<n>` (e.g. `AC-03.2`), `NFR-NN`, `R-NN`, `OQ-NN`, `TS-NN`, `A-NN`, `ACR-NN`. Cross-reference with anchored links (`[FR-03](#fr-03--title)`), not bare section names.
+`FR-NN`, `AC-<FR>.<n>` (e.g. `AC-03.2`), `NFR-NN`, `R-NN`, `OQ-NN`, `TS-NN`, `A-NN`, `ACR-NN`. Cross-reference by stable ID using the chosen format's internal links or cross-reference fields, not bare section names. In Markdown, use anchored links (for example, `[FR-03](#fr-03--title)`, with the actual heading anchor); in HTML, use explicit target IDs; in Word, use bookmarks or cross-reference fields. If the format cannot support internal links, retain explicit ID references.
 
 ## spec_kind
 

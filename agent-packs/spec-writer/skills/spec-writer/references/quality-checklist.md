@@ -36,4 +36,4 @@ Check the spec against this list before presenting it. A **blocker** must be fix
 - **Length:** a backstop word cap is exceeded, or a sentence runs over 25 words.
 - **Wording:** filler, buzzwords, unexplained hedges, or bold pseudo-headers.
 - **Out of Scope:** contains an item that fails the adjacency test.
-- **Formatting:** bare-name cross-references instead of anchored links, or citation formatting defects.
+- **Formatting:** cross-references lack stable IDs or use no internal link/field when the format supports one; citations or heading hierarchy are defective in the chosen format. Do not require Markdown syntax in non-Markdown output.

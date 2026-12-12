@@ -1,6 +1,6 @@
 # Brief Template
 
-Use this skeleton as a content checklist. Replace every heading with a short, neutral, content-specific label, and delete any optional section the source does not support. Never ship placeholder text, the `<...>` markers, or these instructions.
+Use this Markdown skeleton as a content and hierarchy checklist, not a required output format. In HTML, Word, or another requested format, render equivalent native headings, lists, and tables. Replace every heading with a short, neutral, content-specific label, and delete any optional section the source does not support. Never ship placeholder text, the `<...>` markers, template comments, or these instructions; HTML elements used to render an HTML brief are not placeholders.
 
 <!-- Keep this comment out of the output. Order: title, summary, (background for non-expert readers), problem, solution, justification, options, metrics, plan, financials, risks, closing, FAQ, evidence log. -->
 

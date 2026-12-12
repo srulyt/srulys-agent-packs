@@ -126,7 +126,7 @@ Headings are content-descriptive labels:
 
 A simple label such as "Executive Summary" is fine.
 
-Never produce headings that copy the checklist labels verbatim or contain instructional parentheticals. For example:
+Never produce headings that copy the checklist labels verbatim or contain instructional parentheticals. For example (shown in Markdown; the same labels are defects in any format):
 
 - `## Problem Statement (Backward from customer/user)`
 - `## Product Justification (Why this is worth doing)`
@@ -147,18 +147,23 @@ Never produce headings that copy the checklist labels verbatim or contain instru
 - Once a term is chosen, use it verbatim everywhere. Do not alternate synonyms for the same concept.
 - When a name changes, update every occurrence. A partial rename is a defect.
 
-## Standalone and Markdown Rules
+## Standalone and Formatting Rules
 
 The brief must read on its own:
 
-- Use zero markdown links and zero bare URLs.
+- Use zero hyperlinks and zero bare URLs in the brief's content, in any format.
 - Inline all essential information.
 - Reference sources descriptively, for example "per the February 2026 admin-roles transcript."
 
-Markdown:
+All formats:
 
-- **Use headings for all structure, never bold.** A line such as `**Problem**` or `**Recommendation:**` acting as a label is a defect. If content warrants a label, it warrants a heading.
-- Use H1 only for the title, H2 for sections, and H3 for subsections. Never skip a level.
+- **Use semantic headings for all structure, never bold-only labels.** A bold-only "Problem" or "Recommendation:" acting as a heading is a defect. If content warrants a structural label, it warrants a heading.
+- Use the title level only for the title, then section and subsection levels without skipping. Use Markdown heading syntax, HTML heading elements, or Word title/heading styles as appropriate.
+- Use native lists and tables, with consistent list markers and readable spacing. Do not leave empty headings or unexplained gaps.
+- HTML markup and Word styles are rendering mechanisms, not forbidden content. The standalone rule concerns the brief's prose and sources, not the markup or a delivery link shared outside the brief.
+
+When the output is Markdown:
+
 - Put a blank line before and after every heading. Do not leave empty headings or multiple consecutive blank lines.
 - Use `-` for every list marker.
 - No inline HTML and no trailing whitespace.

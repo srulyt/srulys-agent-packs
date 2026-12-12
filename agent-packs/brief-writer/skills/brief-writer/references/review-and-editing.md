@@ -10,8 +10,8 @@ Use this checklist when you finish a draft, when you edit an existing brief, and
 4. **Duplication:** each point appears once, where it fits best. That includes caveats and evidence limits: one statement, not a disclaimer in every section.
 5. **Filler:** no introductory or bridging paragraphs, no internal "in conclusion," no unexplained hedging, no narration of the source files ("the funding request says…"), and no comments on the brief's own status.
 6. **Length:** use the audience band as a review trigger. Remove filler and repetition. Never cut load-bearing content or merge distinct concepts.
-7. **Links:** zero markdown links and zero bare URLs. Sources are described in words.
-8. **Markdown:** headings, not bold, for structure; H1 only for the title; no skipped levels; `-` list markers; no HTML.
+7. **Links:** zero hyperlinks and zero bare URLs in the brief's content, regardless of format. Sources are described in words.
+8. **Formatting:** native semantic headings, not bold-only labels, for structure; title level only for the title; no skipped levels; consistent native lists and tables. Apply Markdown-only spacing, `-` markers, and no-inline-HTML rules only to Markdown output, never to HTML or Word rendering.
 9. **Championing:** each section survives the 30-second "explain it to my boss" test and carries at least one repeatable outcome statement.
 10. **Optional-section gate:** each optional section has source support and fits the maturity. Background and definitions for non-expert readers stay. The evidence log appears only on request, and it never cites working files.
 11. **Readability:** sentences of 25 words or fewer, one point per paragraph, the lead first, plain words, active voice.

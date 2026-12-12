@@ -13,8 +13,8 @@
 - **Strike buzzwords:** leverage, robust, scalable, seamless, best-in-class, holistic, end-to-end. Replace each with the actual target, mechanism, or boundary.
 - **No fabricated vividness:** never invent quotes, data, personas, jobs, journey steps, or roles. Leave the cell blank, or mark it `[TBD]` with an OQ.
 - **Formatting:**
-  - Use real headers (`#`–`####`), not bold lines as pseudo-headers.
-  - Don't hard-wrap body prose.
+  - Use semantic headings with a consistent hierarchy, not bold lines as pseudo-headings: Markdown headings, HTML heading elements, or Word heading styles.
+  - Let the renderer wrap body prose; don't insert manual line breaks for visual wrapping.
   - Each FR is ≤ 2 sentences: the shall-statement plus at most one clarifier.
 
 ### Good vs bad
@@ -64,7 +64,7 @@ The upper sections are Problem Statement, Goals, Users & Personas, Stakeholders,
   - The source is authoritative and durable: public docs, a standard or RFC, a versioned spec, a work item, a stable SharePoint/wiki URL, or a vendor/regulator reference.
   - The source is primary, not something that merely mentions it.
   - The reader is likely to need to open it.
-- **Format:** Markdown footnotes (`[^name]`) with the real URL. Never use a numbered "Citations" appendix or `S1, S2` schemes. Internal cross-references use anchored links.
+- **Format:** use the chosen format's footnotes or linked reference notes with the real URL: Markdown footnotes (`[^name]`), HTML note links and return links, or Word footnotes. Native automatic footnote numbering is fine; never add a separate numbered "Citations" appendix or `S1, S2` schemes. Internal cross-references use stable IDs and native links or fields (see [sections and gating](sections-and-gating.md)).
 - **Never cite:** local, scratch, session, or `.gitignore`-matched paths. Instead, inline the fact and attribute it to its real upstream source, or mark it `[TBD — needs primary source URL]` with an OQ, or drop it.
 - **Default:** most specs have no footnotes and no References section.
 

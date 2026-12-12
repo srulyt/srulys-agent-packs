@@ -1,6 +1,6 @@
 # spec-writer
 
-The spec-writer skill writes, updates, and publishes EARS-style specifications (PRDs and technical specs). It uses one fixed template, conditional sections, and a draft/publish lifecycle. It also derives what can go wrong (edge cases, errors, failures, permission and concurrency cases) and writes each case as a functional requirement, so reviewers don't have to ask "but what if…?".
+The spec-writer skill writes, updates, and publishes EARS-style specifications (PRDs and technical specs). It uses one fixed content template, conditional sections, and a draft/publish lifecycle. It also derives what can go wrong (edge cases, errors, failures, permission and concurrency cases) and writes each case as a functional requirement, so reviewers don't have to ask "but what if…?".
 
 The pack is one skill with no agents, personas, or session state. It replaces `spec-author`, `spec-creator`, and `prd-pilot`, which remain in the repo unchanged. See [MIGRATION.md](MIGRATION.md) for what was kept and what was removed.
 
@@ -34,6 +34,8 @@ gh skill install --from-local ./agent-packs/spec-writer/skills/spec-writer
 ## Use
 
 Run `/spec-writer:spec-writer`, or ask in natural language, for example: "write a spec for…", "update the spec to add…", "publish the spec as 1.0.0".
+
+Request the format you need, such as "write this PRD as HTML" or "create this spec as a Word document." The Markdown template stays as the content reference; headings, tables, citations, and cross-references use native structures in the requested format. Available authoring tools determine which formats the host can produce. Existing documents keep their format unless you request conversion.
 
 If your source material is a `.docx` or `.vtt`, export it to Markdown or text first.
 

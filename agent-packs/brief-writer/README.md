@@ -48,6 +48,8 @@ Run `/brief-writer:brief-writer`, or ask in natural language. For example:
 
 Say who the audience is if you can. The skill asks if it can't tell. It never adds web or tool research without your approval. When it finishes, it reports the brief type, maturity, audience, closing type, and open questions it used.
 
+Request the format you need, such as "write this brief as HTML" or "create this brief as a Word document." The Markdown template stays as the content reference; headings, lists, and tables use native structures in the requested format. The brief's content remains standalone, with descriptive source references rather than hyperlinks or URLs. Available authoring tools determine which formats the host can produce. Existing documents keep their format unless you request conversion.
+
 ## Layout
 
 ```text

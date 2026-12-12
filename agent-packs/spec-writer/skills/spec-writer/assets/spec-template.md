@@ -1,6 +1,6 @@
 # Specification template
 
-Shape reference, not literal copy. Keep every mandatory section; include a gated section only when its axis fires (see [sections and gating](../references/sections-and-gating.md)). Remove HTML comments and gate markers from the delivered spec.
+Markdown content and hierarchy reference, not a required output format or literal copy. For HTML, Word, or another requested format, render equivalent native headings, tables, nested criteria, emphasis, citations, and internal references. Keep every mandatory section; include a gated section only when its axis fires (see [sections and gating](../references/sections-and-gating.md)). Remove template comments, instructions, and gate markers from the delivered spec.
 
 ---
 
@@ -17,7 +17,7 @@ Shape reference, not literal copy. Keep every mandatory section; include a gated
 - **Updates**: [vN.M]   <!-- update of a published spec only -->
 - **Obsoletes**: [vN.M] <!-- full replacement only -->
 
-<!-- Bold the field name AND value together (`**Status: draft**`, `**Version: 0.0.1-draft**`), never `**Status**: draft`. The `-draft` suffix is present iff Status is draft. No change-tracking content while draft. See lifecycle.md. -->
+<!-- Emphasize each lifecycle field name AND value together using native styling. In Markdown: `**Status: draft**`, `**Version: 0.0.1-draft**`, never `**Status**: draft`. The `-draft` suffix is present iff Status is draft. No change-tracking content while draft. See lifecycle.md. -->
 
 ---
 
@@ -277,6 +277,7 @@ If <two users edit the same item concurrently>, then the <system> shall [TBD —
 
 ---
 
-## References  <!-- optional; omit when no footnote earned its place -->
+## References  <!-- optional; omit when no citation earned its place -->
 
+<!-- Markdown example below; use native footnotes or linked reference notes in other formats. -->
 [^example]: Title — durable authoritative URL.

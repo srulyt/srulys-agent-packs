@@ -8,6 +8,10 @@ user-invocable: true
 
 Produce a brief the reader can re-pitch to their own leadership, without you in the room, in the reader's language and with every claim grounded in the user's sources. Follow the shape in the [template](assets/brief-template.md). Use it as a content checklist, not as a set of headings.
 
+## Output format
+
+Honor the user's requested format (for example, Markdown, HTML, or Word) and preserve an existing document's format unless conversion is requested. The Markdown template is a content and hierarchy reference, not a required file format. Render headings, lists, and tables with the chosen format's native structures; do not emit literal Markdown syntax in other formats. Keep the audience, evidence, maturity, closing, and standalone-content rules unchanged. Use suitable available authoring tools; if they cannot safely produce the requested format, state the limitation rather than silently substituting Markdown.
+
 ## Invariants
 
 - **Audience first:** calibrate to the least-expert reader who must act on the brief. If the audience is unclear, ask before drafting. Assuming an expert reader causes the most rework. See [audience and championing](references/audience-and-championing.md).
@@ -23,7 +27,7 @@ Produce a brief the reader can re-pitch to their own leadership, without you in 
   - No filler, buzzwords, or AI-isms, including writer scaffolding and metadiscourse.
   - State each caveat or evidence gap once, where it applies or in open questions. Write about the business, not about the source files or the brief itself.
   - See [writing style](references/writing-style.md).
-- **Standalone document:** no links or URLs. Headings, not bold, for structure. Natural, neutral headings that never copy template labels. One name per concept.
+- **Standalone document:** no hyperlinks or URLs in the brief's content, regardless of format. Use native headings, not bold-only labels, for structure. Natural, neutral headings that never copy template labels. One name per concept.
 - **Decision sections:** lead with the recommendation, then use the options, metrics, plan, and financials tables when the source supports them. See [decision framing](references/decision-framing.md).
 
 ## Working with the user

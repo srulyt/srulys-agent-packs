@@ -6,7 +6,11 @@ user-invocable: true
 
 # Spec writer
 
-Produce a specification that implementers and reviewers can build and test against without asking "but what if…?". Follow the output contract in the [template](assets/spec-template.md).
+Produce a specification that implementers and reviewers can build and test against without asking "but what if…?". Follow the content contract in the [template](assets/spec-template.md).
+
+## Output format
+
+Honor the user's requested format (for example, Markdown, HTML, or Word) and preserve an existing document's format unless conversion is requested. The Markdown template defines content and hierarchy, not a required file format. Translate headings, tables, acceptance-criteria nesting, emphasis, citations, and cross-references into the chosen format's native structures; do not emit literal Markdown syntax in other formats. Keep section names, order, IDs, gating, and lifecycle semantics unchanged. Use suitable available authoring tools; if they cannot safely produce the requested format, state the limitation rather than silently substituting Markdown.
 
 ## Invariants
 
